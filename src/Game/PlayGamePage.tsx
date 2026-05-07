@@ -1,31 +1,20 @@
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState, useRef } from "react";
 import { GameContext } from "../hooks/useGame";
 import styles from './PlayGamePage.module.css';
 import { Typography } from "@mui/material";
 import { Player } from '../LineUp4/LineUp4.ts';
-
-function getColor(p: Player): string {
-  switch (p) {
-    case Player.P0:
-      return 'red';
-
-    case Player.P1:
-      return 'yellow';
-
-    default:
-      return 'white';
-  }
-}
 
 function Cell(props: any) {
   const { r, c } = props;
   
   const data = useContext(GameContext)!;
   const { gameRef, setUpdate } = data;
-  const { board } = gameRef.current;
+  const { board, lastCellPlaced } = gameRef.current;
   const player = board[r][c];
 
   const [mouseEnter, setMouseEnter] = useState(false);
+
+  const circleRef = useRef<HTMLDivElement>(null)
 
   function executeMove() {
     if (player !== Player.Empty || gameRef.current.winner) return;
@@ -37,14 +26,32 @@ function Cell(props: any) {
     if (player === Player.P0) return 'red';
     if (player === Player.P1) return 'yellow';
     if (mouseEnter && gameRef.current.isNextPlacement(r, c)) {
-      return (gameRef.current.currPlayer === Player.P0) ? 'rgba(255, 0, 0, 0.5)' : 'rgba(255, 255, 0, 0.5)'; 
+      return (gameRef.current.currPlayer === Player.P0) ? 'rgba(255, 0, 0, 0.5)' : 'rgba(255, 255, 0, 0.2)'; 
     }
     return 'white';
   }
+
+  useEffect(() => {
+    if (!lastCellPlaced || r !== lastCellPlaced[0] || c !== lastCellPlaced[1]) return;
+    
+    circleRef.current?.animate(
+      [
+        {transform: `translateY(-${64 * (r + 1)}px)`},
+        {transform: 'translateY(0px)'},
+      ],
+      {
+        duration: 400,
+        iterations: 1,
+      }
+    )
+    gameRef.current.lastCellPlaced = null;
+    setUpdate(up => !up);
+  }, [gameRef.current.lastCellPlaced]);
  
   return (
     <div className={styles.cell}>
       <div 
+        ref={circleRef}
         onMouseEnter={() => setMouseEnter(true)}
         onMouseLeave={() => setMouseEnter(false)}
         style={{backgroundColor: whatColor()}}
@@ -58,8 +65,7 @@ function GameBoard() {
   return (
     <div className={styles.gameBoard}>
       {Array.from({ length: 42}).map((_, i) => {
-        const r = Math.floor(i / 7);
-        const c = i % 7;
+        const r = Math.floor(i / 7), c = i % 7;
         return <Cell r={r} c={c} />
       })}
     </div>

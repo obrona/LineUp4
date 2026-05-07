@@ -34,13 +34,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    background-color: rgb(53, 65, 232);
+    background: radial-gradient(circle at center, white 24px, blue 25px) blue;
 }
 
 .cell > div {
     border-radius: 50%;
-    height: 48px;
-    width: 48px;
+    height: 50px;
+    width: 50px;
 }
 
 .cell > div:hover {
