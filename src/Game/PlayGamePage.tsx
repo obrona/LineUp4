@@ -17,7 +17,7 @@ function Cell(props: any) {
   const circleRef = useRef<HTMLDivElement>(null)
 
   function executeMove() {
-    if (player !== Player.Empty || gameRef.current.winner) return;
+    if (player !== Player.Empty || gameRef.current.winner || !gameRef.current.isNextPlacement(r, c)) return;
     gameRef.current.place(c);
     setUpdate(up => !up);
   }
@@ -28,7 +28,7 @@ function Cell(props: any) {
     if (mouseEnter && gameRef.current.isNextPlacement(r, c)) {
       return (gameRef.current.currPlayer === Player.P0) ? 'rgba(255, 0, 0, 0.5)' : 'rgba(255, 255, 0, 0.2)'; 
     }
-    return 'white';
+    return 'transparent';
   }
 
   useEffect(() => {

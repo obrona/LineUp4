@@ -28,21 +28,30 @@
     display: grid;
     grid-template-rows: repeat(6, 64px);
     grid-template-columns: repeat(7, 64px);
+    isolation: isolate;
 }
 
 .cell {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-    background: radial-gradient(circle at center, white 24px, blue 25px) blue;
+}
+
+.cell::after {
+    content: '';
+    position: absolute;
+    background: radial-gradient(circle at center, transparent 24px, blue 25px);
+    z-index: 2;
+    height: 64px;
+    width: 64px;
+    pointer-events: none;
 }
 
 .cell > div {
+    position: relative;
+    z-index: 1;
     border-radius: 50%;
     height: 50px;
     width: 50px;
-}
-
-.cell > div:hover {
-    background-color: lightpink;
 }
