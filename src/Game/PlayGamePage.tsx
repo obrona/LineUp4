@@ -97,7 +97,7 @@ export function PlayGamePage() {
         {
           gameRef.current.winner && 
             <Typography>
-              Player {gameRef.current.winner} wins!&nbsp;
+              Player {gameRef.current.winner === Player.P0 ? 0 : 1} wins!&nbsp;
               <span 
                 style={{
                   color: 'blue',
