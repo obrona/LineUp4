@@ -7,13 +7,13 @@ export enum GameState {
 }
 
 export function useGame() {
-  const [update, setUpdate] = useState<boolean>(false);
+  const [_, setUpdate] = useState<boolean>(false);
   const [game_state, setGameState] = useState<GameState>(GameState.Start);
   const [player0_name, setPlayer0_name] = useState<string>('');
   const [player1_name, setPlayer1_name] = useState<string>('');
   
   // game data is stored in a ref, so when updating game data, change setUpdate to trigger rerender.
-  const gameRef = useRef<LineUp4>(new LineUp4);
+  const gameRef = useRef<LineUp4>(new LineUp4());
 
   function setPlayerNames(p0_name: string, p1_name: string): void {
     setPlayer0_name(p0_name);

@@ -1,4 +1,5 @@
 import { GameContext, GameState, useGame } from "../hooks/useGame";
+import { PlayGamePage } from "./PlayGamePage";
 import { StartGamePage } from "./StartGamePage";
 
 export function GamePage() {
@@ -11,7 +12,7 @@ export function GamePage() {
         return <StartGamePage />
       
       case GameState.Playing:
-        return <div>LineUp4</div>
+        return <PlayGamePage />
     }
   }
 
