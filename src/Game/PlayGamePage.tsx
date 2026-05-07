@@ -1,7 +1,7 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { GameContext } from "../hooks/useGame";
 import styles from './PlayGamePage.module.css';
-import { Typography, Link } from "@mui/material";
+import { Typography } from "@mui/material";
 import { Player } from '../LineUp4/LineUp4.ts';
 
 function getColor(p: Player): string {
@@ -19,21 +19,35 @@ function getColor(p: Player): string {
 
 function Cell(props: any) {
   const { r, c } = props;
+  
   const data = useContext(GameContext)!;
   const { gameRef, setUpdate } = data;
   const { board } = gameRef.current;
   const player = board[r][c];
+
+  const [mouseEnter, setMouseEnter] = useState(false);
 
   function executeMove() {
     if (player !== Player.Empty || gameRef.current.winner) return;
     gameRef.current.place(c);
     setUpdate(up => !up);
   }
+
+  function whatColor(): string {
+    if (player === Player.P0) return 'red';
+    if (player === Player.P1) return 'yellow';
+    if (mouseEnter && gameRef.current.isNextPlacement(r, c)) {
+      return (gameRef.current.currPlayer === Player.P0) ? 'rgba(255, 0, 0, 0.5)' : 'rgba(255, 255, 0, 0.5)'; 
+    }
+    return 'white';
+  }
  
   return (
     <div className={styles.cell}>
       <div 
-        style={{backgroundColor: getColor(player)}}
+        onMouseEnter={() => setMouseEnter(true)}
+        onMouseLeave={() => setMouseEnter(false)}
+        style={{backgroundColor: whatColor()}}
         onClick={() => executeMove()}
       />
     </div>
@@ -84,13 +98,10 @@ export function PlayGamePage() {
                   cursor: 'pointer',
                 }} 
                 onClick={resetGame}
-
               >
                 Replay
               </span>
-            </Typography>
-            
-            
+            </Typography> 
         }
         
         <GameBoard />

@@ -42,3 +42,7 @@
     height: 48px;
     width: 48px;
 }
+
+.cell > div:hover {
+    background-color: lightpink;
+}

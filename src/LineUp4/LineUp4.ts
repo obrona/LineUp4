@@ -56,6 +56,14 @@ export class LineUp4 {
         return winningLine;
     }
 
+    isNextPlacement(r: number, c: number): boolean {
+        let x = this.R - 1;
+        for (; x >= 0; x--) {
+            if (this.board[x][c] === Player.Empty) break;
+        }
+        return x == r;
+    }
+
     // return true if successfully placed, else false
     place(c: number): boolean {
         if (this.winner !== null) return false;
